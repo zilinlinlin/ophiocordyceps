@@ -1,4 +1,5 @@
 # ophiocordyceps
 cordyceps in London. 
-Here we'll write how to use our code
-The explanation of what/why/how will be limited to the pdf (made in overleaf) which we will eventually link here
+\n
+Here are the relevant stochastic model and analysis files.\n
+They should all be compatible with the regular ODE files
