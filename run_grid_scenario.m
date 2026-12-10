@@ -25,7 +25,10 @@ function res = run_grid_scenario(p, E0grid)
     y0 = [S0(:); E0grid(:); zeros(nr*nc, 1); zeros(nr*nc, 1)];
     Ntot = sum(p.Ncell(:));
 
-    opts = odeset('RelTol', 1e-6, 'AbsTol', 1e-3, ...
+    reltol = 1e-6;  abstol = 1e-3;
+    if isfield(p, 'reltol'), reltol = p.reltol; end
+    if isfield(p, 'abstol'), abstol = p.abstol; end
+    opts = odeset('RelTol', reltol, 'AbsTol', abstol, ...
                   'Events', @(t, y) half_event(t, y, nr*nc, Ntot));
     [t, y, te] = ode45(@(t, y) sefd_grid_rhs(t, y, p), 0:1:p.tmax, y0, opts);
 
