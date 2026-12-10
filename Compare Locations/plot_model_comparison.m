@@ -26,6 +26,85 @@ function plot_model_comparison(all_res, p, days)
     end
     title(tl, sprintf('ODE vs stochastic models (%d successful runs each)', p.runs));
 
+    %% Figure 2+: Individual compartment populations over time
+% One figure per scenario, with four subplots comparing
+% the ODE and all selected stochastic methods.
+
+compartments = {'Susceptible (S)', ...
+                'Exposed (E)', ...
+                'Fruiting (F)', ...
+                'Dead (D)'};
+
+for s = 1:nS
+
+    figure('Name', [all_res(s).name ' - SEFD populations']);
+
+    tl = tiledlayout(2, 2, ...
+        'TileSpacing', 'compact', ...
+        'Padding', 'compact');
+
+    % Loop through the four SEFD compartments.
+    for c = 1:4
+
+        nexttile;
+        hold on;
+
+        h = gobjects(0);
+        leg = {};
+
+        % --- Deterministic ODE ---
+        r = all_res(s).ode;
+
+        h(end+1) = plot(r.t, r.totals(:,c) ./ r.Ntot, ...
+            'k-', ...
+            'LineWidth', 2);
+
+        leg{end+1} = 'ODE';
+
+        % --- Stochastic methods ---
+        for m = 2:nM
+
+            r = all_res(s).(models{m});
+
+            % Mean population of compartment c.
+            h(end+1) = plot(r.t, r.totals(:,c) ./ r.Ntot, ...
+                '--', ...
+                'Color', colors(m,:), ...
+                'LineWidth', 1.5);
+
+            leg{end+1} = [upper(models{m}) ' mean'];
+
+            % Median population of compartment c.
+            h(end+1) = plot(r.t, ...
+                r.statistics.median.totals(:,c) ./ r.Ntot, ...
+                ':', ...
+                'Color', colors(m,:), ...
+                'LineWidth', 1.8);
+
+            leg{end+1} = [upper(models{m}) ' median'];
+
+        end
+
+        % Formatting.
+        xlabel('time (days)');
+        ylabel('fraction of total population');
+        ylim([0, 1])
+        title(compartments{c});
+
+        ylim([0 Inf]);
+        grid on;
+        box on;
+
+        legend(h, leg, 'Location', 'best');
+
+    end
+
+    title(tl, sprintf( ...
+        '%s: SEFD populations (%d successful runs each)', ...
+        all_res(s).name, p.runs));
+
+end
+
     for s = 1:nS
         %% Ever-infected maps
         figure('Name', [all_res(s).name ' - ever infected']);
