@@ -1,4 +1,10 @@
 # ophiocordyceps
-cordyceps in London. 
-Here we'll write how to use our code
-The explanation of what/why/how will be limited to the pdf (made in overleaf) which we will eventually link here
+
+# Stochastic Models
+
+Simply run the Compare Locations file for now
+Plotting and all calculations are handled by the relevant files
+Modify p.runs in the params file to get different runs
+
+# IT TAKES AGES TO DO BINOMIAL SO TAKE IT OUT IF NEED BE
+remove it from p.methods and you'll be ok ***Thumbs up***
