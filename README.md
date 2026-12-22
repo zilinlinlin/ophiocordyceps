@@ -1,8 +1,3 @@
-# Running the base compare locations
-(This is a very baseline implementation of the code, the experiments are more accurate and efficient)
-To run the `compare_locations` matlab file, modifying the parameters in the homonymous `parameters` matlab file. Plotting and running should be done automatically, however to avoid unexpectedly long runtimes, please pay attention to the `p.runs` parameter.
-
-# Running the SEFD experiments
 ## Before running
 
 1. Extract the project and any MATLAB patches. Set the MATLAB **Current Folder** to `SEFD_scenarios`. Confirm that `run_report_scenarios.m` and `london_grid.mat` are visible in that folder.
@@ -58,6 +53,14 @@ run_report_scenarios('baseline', 'all', 12)  % twelve retained trials
 
 The code may attempt additional trials when a run fades out or is invalid. `p.max_attempts` sets the cap for these attempts. Its default is `max(100,5*runs)`.
 
+
+
+
+# Running the base compare locations
+(This is a very baseline implementation of the code, the experiments are more accurate and efficient)
+To run the `compare_locations` matlab file, modifying the parameters in the homonymous `parameters` matlab file. Plotting and running should be done automatically, however to avoid unexpectedly long runtimes, please pay attention to the `p.runs` parameter.
+
+# Running the SEFD experiments
 ## Run all experiments
 
 Run one of these commands in the MATLAB Command Window.
